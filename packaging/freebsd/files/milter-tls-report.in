@@ -1,0 +1,22 @@
+#!/bin/sh
+#
+# PROVIDE: milter_tls_report
+# REQUIRE: LOGIN networking
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=milter_tls_report
+rcvar=milter_tls_report_enable
+
+load_rc_config $name
+: ${milter_tls_report_enable:="NO"}
+: ${milter_tls_report_socket:="inet:3000@localhost"}
+: ${milter_tls_report_user:="postfix"}
+
+milter_tls_report_command="%%PREFIX%%/bin/tls-report-milter"
+pidfile="/var/run/milter-tls-report/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-P ${pidfile} -r -f ${milter_tls_report_command} -s ${milter_tls_report_socket}"
+
+run_rc_command "$1"
