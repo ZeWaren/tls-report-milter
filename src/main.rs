@@ -160,12 +160,20 @@ fn handle_eom(mut context: Context<EmailBuffer>) -> milter::Result<Status> {
 
     // Take the data we accumulated previously, releasing it from the context:
     let Some(mail_data) = context.data.take()? else {
-        // Nothing was ever stored for this email => let it continue:
+        // Nothing was ever stored for this email => let it continue, with a line in the maillog so
+        // that it is clear the milter did see the email:
+        log_message(
+            Severity::LOG_NOTICE,
+            "Email ended without any headers reaching the milter, passing it through without checking it",
+        );
         return Ok(Status::Continue);
     };
 
-    // This email is not a TLS report => let it through without a word about it:
+    // This email is not a TLS report => let it through. The maillog still gets a line, otherwise
+    // an ordinary email leaves no trace at all and the maillog gives no way of telling whether the
+    // milter ran. The subject, which the sender chooses, stays out of the log:
     if mail_data.ignored {
+        log_message(Severity::LOG_NOTICE, "Email is not a TLS report, passing it through without checking it");
         return Ok(Status::Continue);
     }
 
@@ -356,6 +364,16 @@ mod tests {
         assert!(!is_tls_report_subject("Report Domain: example.net Submitter: google.com"));
         // It looks like a report, but the Report-ID is not an identifier:
         assert!(!is_tls_report_subject("Report Domain: example.net Submitter: google.com Report-ID: nope"));
+    }
+
+    #[test]
+    fn it_matches_a_long_subject_in_full() {
+        // A Submitter written as a URL over a long policy domain makes the subject much longer
+        // than any field copied into the log. It is matched as it arrived:
+        let subject = "Report Domain: very-long-domain-name-for-testing.example.net Submitter: \
+        https://mail.google.com Report-ID: <2026.11.25T00.00.00Z+very-long-domain-name-for-testing.example.net@google.com>";
+        assert!(subject.len() > 120);
+        assert!(is_tls_report_subject(subject));
     }
 
     #[test]
