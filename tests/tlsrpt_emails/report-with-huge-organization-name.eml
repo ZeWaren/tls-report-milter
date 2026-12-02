@@ -1,0 +1,41 @@
+Return-Path: <3_l0IaxoKADsklobmiv-pjqm-qip-obmloqfkddlldib.Zlj@smtp-tls-reporting.bounces.google.com>
+Delivered-To: user@example.com
+Received: from mail1.example.net (unknown [10.2.0.140]) by mx1.example.net (Postfix) with ESMTP id B56AA446B for <user@example.com>; Thu, 26 Nov 2026 17:27:50 +0100 (CET)
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72]) by mail1.example.net (Postfix) with ESMTPS id 3F81D895F9 for <postmaster@example.net>; Thu, 26 Nov 2026 16:27:50 +0000 (UTC)
+MIME-Version: 1.0
+Date: Thu, 26 Nov 2026 08:27:42 -0800
+TLS-Report-Domain: example.net
+TLS-Report-Submitter: google.com
+Message-ID: <6b085dfe.00000000.8a703.bcf8tls@google.com>
+Subject: Report Domain: example.net Submitter: google.com Report-ID: <2026.11.25T00.00.00Z+example.net@google.com>
+From: noreply-smtp-tls-reporting@google.com
+To: postmaster@example.net
+Content-Type: multipart/report; boundary="0000000000003cf1ef0661306ce6"; report-type=tlsrpt
+
+--0000000000003cf1ef0661306ce6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+This is an aggregate TLS report from google.com
+
+--0000000000003cf1ef0661306ce6
+Content-Type: application/tlsrpt+gzip; 
+	name="google.com!example.net!1795564800!1795651199!001.json.gz"
+Content-Disposition: attachment; 
+	filename="google.com!example.net!1795564800!1795651199!001.json.gz"
+Content-Transfer-Encoding: base64
+
+H4sIAAAAAAAC/+3Qy2rbQBQG4FcRWkdBdi60WrXQtLsUkmyaxAQhK67Akow0NkmD373jXFqaNi9Q
+vg+BRqNf55zRQ9oPi7JrfpSh6busK9s6LdKPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwH7kerrvTfpMc5EmeF49Xsmmq0LRJWI7Z
+UK/6IWRtswz1cHU4nRXJ569nX04+JSenF2ff0r10XoY6G8puUafFQzqGMsZ3e7FC3Emn+fQ4m0yy
+6dHFS/3L+FXdzd9ITQ+Ko/fxuky3e2nVd6GsQtZ0t32MjW1YZb/HarrFh0XfL5b1ftW3serztM38
+jcY39V3ZrmK8q0OMr/plUzX1mBZXD08P97szPK2ycL/ajTaG8SV6n41hiE1jPt3Uw9j0XZGcX5xv
+JjHR9vO6SOo46FDVu+e7ImnLZjnZ/7Ppy/709X55d1MuYonj/PBdnqezX03nfcx3cZTXhbLv/Rh2
+w/yzz189ZvGHjuu2LYfHY4Y+lMtsXFdVPY6367iM93ikrOrXXSx7sPccuY2V1kP9+n2+3c62PwF7
+ep68NZYEAA==
+
+--0000000000003cf1ef0661306ce6--

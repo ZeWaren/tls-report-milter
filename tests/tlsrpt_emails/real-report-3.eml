@@ -1,0 +1,84 @@
+Return-Path: <37_8KaxoKAHolmpcnjw-qkrn-rjq-pcnmprgleemmejc.amk@smtp-tls-reporting.bounces.google.com>
+Delivered-To: user@example.com
+Received: from mail1.example.net (unknown [10.2.0.140])
+	by mx1.example.net (Postfix) with ESMTP id 4C64E5BA5
+	for <user@example.com>; Sat, 28 Nov 2026 17:23:19 +0100 (CET)
+Authentication-Results: mx1.example.net;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.b=c6wXjp04
+Received: from mail2.example.net (unknown [10.25.0.1])
+	by mail1.example.net (Postfix) with ESMTPS id 45F8C8B13D
+	for <user@example.com>; Sat, 28 Nov 2026 16:23:19 +0000 (UTC)
+Received: from mail1.example.net (unknown [10.2.0.140])
+	by mx2.example.net (Postfix) with ESMTP id 26BAE2913C
+	for <postmaster@example.net>; Sat, 28 Nov 2026 17:23:19 +0100 (CET)
+Authentication-Results: mx2.example.net;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.b=c6wXjp04
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	by mail1.example.net (Postfix) with ESMTPS id 18CBB8B0C8
+	for <postmaster@example.net>; Sat, 28 Nov 2026 16:23:19 +0000 (UTC)
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862a2ece202so9575662a34.2
+        for <postmaster@example.net>; Sat, 28 Nov 2026 08:23:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795882991; x=1796487791; darn=example.net;
+        h=content-type:to:from:subject:message-id:tls-report-submitter
+         :tls-report-domain:date:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kB6Avjq0mz/dv3UGxcKYdSkmBa3W3qTKafSUXaJBXFo=;
+        b=c6wXjp0445aXmzLqmHtILxGR4VmNFwwv/oIaBygHErkfMFbuYmy/w8aizIEI8V9vu+
+         E6zuHR51rEANRvvw8UPchXadPFLO+FWQV36hs1wrxpHAuk4xfrXA9W9gcbsbnB+y/77B
+         JT9/71t8oImo3nvo8cDLJnYsSGq/z3Vo+zhTpdvoHngrnpnZNZbBx7U+A/utxdK9eRqM
+         1C/MfpV0j9J0e644hXl6QDDKesEa87bMJxUZ7zeXNxgW3kd/DvTCATPSw33Oc6Xcyuav
+         0ENYRW8pNj2gWQVXRiHdttId7vBhI1Xe8/UY4QW58FzBJK+3/4WAWCBsuGwZXd2yctnI
+         aOvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795882991; x=1796487791;
+        h=content-type:to:from:subject:message-id:tls-report-submitter
+         :tls-report-domain:date:mime-version:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kB6Avjq0mz/dv3UGxcKYdSkmBa3W3qTKafSUXaJBXFo=;
+        b=mFxeljvzNNHuDK0MZtfjKnnqWM7ddNUs/v/6PQ30msDYYvg1qYEoYZqV9gVTEZaP4s
+         4gDio1fgvy4zD5kka0qywNvuO889zDUBx93psL528gj25Rlo1hk1iG/egVh2J21LyGKc
+         x2OmZH0+NbKttuArm1qWClyRRTZYx7LIxzRXcNYOsBHnhT9d4mVWWUmthri0clM7meEW
+         7XHE6VuaXQ5xuy0IC1Z2dzHOMYQBhXTG/W/ZnMPbPcVzkC9kgpjPkfn2ifBGPdwZyHbZ
+         oqGfXSUnNkne3DEu+nSUQd6ubOBJOs+Hokb6NXjLVfVgcokjn2dqgAu5KjIRrt5HScBE
+         pwUQ==
+X-Gm-Message-State: APuU4Z9DIRnbEHtrzZwbTBZSBM9fyIjXUTrxFwXT4dMEzF4MnUB/3FW3
+	9NKiN8sW93XYj+UGkozl4HGCqoBhxIOJkKrynpGRRsM2bARsPfypFL7Aca4ZzWCmDYPH8EAnyGn
+	Kl3O+QNUMg5nA/h543LiRkvN2XEg/T6/ThLezyvNoFIk5H/Mki1TTeFkQrKmZFodixKBSqw==
+MIME-Version: 1.0
+X-Received: by 2002:a05:6830:3e03:b0:862:ba3a:f061 with SMTP id
+ 46e09a7af769-863157c920fmr29615327a34.7.1795882991416; Sat, 28 Nov 2026
+ 08:23:11 -0800 (PST)
+Date: Sat, 28 Nov 2026 08:23:11 -0800
+TLS-Report-Domain: example.net
+TLS-Report-Submitter: google.com
+Message-ID: <6b0affef.00000000.237edd.fae0tls@google.com>
+Subject: Report Domain: example.net Submitter: google.com Report-ID: <2026.11.27T00.00.00Z+example.net@google.com>
+From: noreply-smtp-tls-reporting@google.com
+To: postmaster@example.net
+Content-Type: multipart/report; boundary="000000000000c2f9650661589705"; report-type=tlsrpt
+X-Spam-Status: No, score=-6.3 required=5.0 tests=DKIM_SIGNED,DKIM_VALID,
+	DKIM_VALID_AU,RCVD_IN_DNSWL_NONE,RCVD_IN_MSPIKE_H3,RCVD_IN_MSPIKE_WL,
+	RDNS_NONE,SPF_HELO_FAIL,USER_IN_DEF_DKIM_WL autolearn=no
+	autolearn_force=no version=4.0.2
+X-Spam-Checker-Version: SpamAssassin 4.0.2 (2025-08-27) on mx1.example.net
+
+--000000000000c2f9650661589705
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+This is an aggregate TLS report from google.com
+
+--000000000000c2f9650661589705
+Content-Type: application/tlsrpt+gzip; 
+	name="google.com!example.net!1795737600!1795823999!001.json.gz"
+Content-Disposition: attachment; 
+	filename="google.com!example.net!1795737600!1795823999!001.json.gz"
+Content-Transfer-Encoding: base64
+
+H4sIANgRD2sC/3WRQU/DMAyF/0qV8zylBQbkxA1x3k5D0xSlXonUxFXiThtT/ztux5AYTIqU2Pny
+3ktyUpQaG/2nZU8Rog2ojHolalos3qKbq5mqLSMkGxvZOqnMNjGMPfYTXOlqAWUJ1eNKazONtZzC
+WN+gqjvz8CxjrYaZchTZOgYfdyRYDtwBtxkSdpTYx+almcLMHQVRPbfB1zeMt3iwoRM8IgveUeud
+x6zM++lcHMc7nFfAx26Mljlf0CNkTmIqvNpjyvImpliulvtSiEA1mgIlaHI41gdTBOvbcv7b9NKv
+rvv2sLWNSCz0/ZPWavNjWpPwUaJcC8EHZR7D/Ovzx2MjD5r7EGyarsnEtoXcO4c573pZyjx+s6M+
+imw1+0Z2otQnvN7Xw7AZvgCa+ITCIgIAAA==
+--000000000000c2f9650661589705--

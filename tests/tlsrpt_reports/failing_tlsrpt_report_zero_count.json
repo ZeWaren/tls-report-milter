@@ -1,0 +1,41 @@
+{
+  "organization-name": "Google Inc.",
+  "date-range": {
+    "start-datetime": "2026-11-25T00:00:00Z",
+    "end-datetime": "2026-11-25T23:59:59Z"
+  },
+  "contact-info": "smtp-tls-reporting@google.com",
+  "report-id": "2026-11-25T00:00:00Z_example.net",
+  "policies": [
+    {
+      "policy": {
+        "policy-type": "sts",
+        "policy-string": [
+          "version: STSv1",
+          "mode: enforce",
+          "mx: mail1.example.net",
+          "mx: mail2.example.net",
+          "max_age: 604800"
+        ],
+        "policy-domain": "example.net",
+        "mx-host": [
+          "mail1.example.net",
+          "mail2.example.net"
+        ]
+      },
+      "summary": {
+        "total-successful-session-count": 3,
+        "total-failure-session-count": 0
+      },
+      "failure-details": [
+        {
+          "result-type": "certificate-host-mismatch",
+          "sending-mta-ip": "203.0.113.7",
+          "receiving-mx-hostname": "mail1.example.net",
+          "receiving-ip": "203.0.113.42",
+          "failed-session-count": 1
+        }
+      ]
+    }
+  ]
+}

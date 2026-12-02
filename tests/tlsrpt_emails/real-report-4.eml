@@ -1,0 +1,75 @@
+Return-Path: <3APgKaxoKAHsmnqdokx-rlso-skr-qdonqshmffnnfkd.bnl@smtp-tls-reporting.bounces.google.com>
+Delivered-To: user@example.com
+Received: from mail1.example.net (unknown [10.2.0.140])
+	by mx1.example.net (Postfix) with ESMTP id 79E525E55
+	for <postmaster@example.org>; Sat, 28 Nov 2026 16:49:28 +0100 (CET)
+Authentication-Results: mx1.example.net;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.b=Bjsu9A24
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	by mail1.example.net (Postfix) with ESMTPS id 6F2AE8ADF3
+	for <postmaster@example.org>; Sat, 28 Nov 2026 15:49:28 +0000 (UTC)
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71b689a423fso3362982eaf.1
+        for <postmaster@example.org>; Sat, 28 Nov 2026 07:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795880960; x=1796485760; darn=example.org;
+        h=content-type:to:from:subject:message-id:tls-report-submitter
+         :tls-report-domain:date:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qfnwpc0uQa3+UfuPVF7VPFlb5Uuy+iwMXDHWp9lZbxQ=;
+        b=Bjsu9A24ljr1Z0DG93DxDwaOfTApN/bU6sqSoRZpVvf5KT4zEcKNCpokk9+I5SMGYv
+         CcGqG384JpyltyYW3cnZhiwVdJZB55KMD8Jg5jiAlpqtTVa3XPJbydUv8vxcjvCqNR10
+         p667CNNxe5t8PKHHsGl/eLp4IgwzdOjBWVnjn28YchBWoIvxl80+Be8uVMQxNnr8Rc28
+         XzkCth0wfG9yEkDg59lh5GhhOxQUYCCmwzQhE5tnGJ+Lt4aVasSs4gl71zUJImjUOxLx
+         rWJgd/EdINwVfoSz9Kf1yZMlR7NvX7tJZ9DzHBidw7ST2qieBj10Byx6dNnC4wc/S4Rt
+         h7Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795880960; x=1796485760;
+        h=content-type:to:from:subject:message-id:tls-report-submitter
+         :tls-report-domain:date:mime-version:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qfnwpc0uQa3+UfuPVF7VPFlb5Uuy+iwMXDHWp9lZbxQ=;
+        b=wl63THiqNe21d9aT/MY1jkf89/Xspww5OFNODs7SuKu5E2ibGgKH8h6tMEhf4tAe5+
+         VAi2Z09SJw7XEApkorHOYLJ1SFNcXkqz0DuDF9ZCd1a2X1QrstqTuS2UfYgi5cJAp0th
+         ghfUvj8l1ysyNvww/Yy3mMsue6K3RLVocbBU7sUj2uEtMSfXk61KBAvFiV2otO/H5cF0
+         lNFgIfk6+auy5qqS+llXNj3j6cLRSOt6rRzlvZyh3QBYBRgcX4GlsN6kwL6EY/yNFlPd
+         PGJb+nCIC+2ZJerFoXJyFN+Uozt+Vl4kCrR9Z1HgUX61wyVBLldN8ag6rOjtTfKPgdeA
+         j5Vw==
+X-Gm-Message-State: APuU4Z/5qGd3uzCki7xbAoa3dB/pkC5PODphRrl6RoptJWXX83B1yx0U
+	NvClkZ+98ywKRcYjkRFNRfxpp3mCHp35N/73rJz35B+7FUlpAYr/m3BhPjli2wpk6HiB4YsL65H
+	rveYGDrLmCehd2ozSUzqwB4wkHh6PRbPJOjFvRnpmz+qp/TCZB4SU8w9k3epty0MuOg5Ryw==
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:628:b0:71b:7b42:8459 with SMTP id
+ 006d021491bc7-71b7b428b4amr9987396eaf.43.1795880960557; Sat, 28 Nov 2026
+ 07:49:20 -0800 (PST)
+Date: Sat, 28 Nov 2026 07:49:20 -0800
+TLS-Report-Domain: example.org
+TLS-Report-Submitter: google.com
+Message-ID: <6b0af800.00000000.237edd.893etls@google.com>
+Subject: Report Domain: example.org Submitter: google.com Report-ID: <2026.11.27T00.00.00Z+example.org@google.com>
+From: noreply-smtp-tls-reporting@google.com
+To: postmaster@example.org
+Content-Type: multipart/report; boundary="000000000000b6874b0661581e6b"; report-type=tlsrpt
+X-Spam-Status: No, score=-7.6 required=5.0 tests=DKIM_SIGNED,DKIM_VALID,
+	DKIM_VALID_AU,RCVD_IN_MSPIKE_H3,RCVD_IN_MSPIKE_WL,SPF_HELO_NONE,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.2
+X-Spam-Checker-Version: SpamAssassin 4.0.2 (2025-08-27) on mx1.example.net
+
+--000000000000b6874b0661581e6b
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+This is an aggregate TLS report from google.com
+
+--000000000000b6874b0661581e6b
+Content-Type: application/tlsrpt+gzip; 
+	name="google.com!example.org!1795737600!1795823999!001.json.gz"
+Content-Disposition: attachment; 
+	filename="google.com!example.org!1795737600!1795823999!001.json.gz"
+Content-Transfer-Encoding: base64
+
+H4sIANgRD2sC/3WRwU7DMAyGX6XKeanSAgNy4oY4b6ehaYpSr4vUxFXiTh1V3x23YwgGkyIltr/4
+/50MAmNtgvsw5DDIYDwILV4R6wayt2BzsRCVIZDRhJpLg0hkIskpR26GS1UuZVHI8nGtlJ7Xhm9B
+qG5Q5Z1+eOa1EeNCWAxkLEkX9shY8tRKapKM0GIkF+qXejaTW/Tc9ZyWrrohvIPe+JZxHovxFhtn
+HSSh34dzcJpmOJ8kndrJWqJ0QU8yUWRR5sURYuI30dlqvToWTHisQGfARqOFKe515o1rivwiGoB+
+5MvrvOl3puYWS3X/pJTYfotWyHxgK7/d+14eMNFk5l+dPxpbftDUeW/iPCYhmUamzlpIad/xkffp
+my12gdsWiy9kz526CNd1NY7b8RPQig85IgIAAA==
+--000000000000b6874b0661581e6b--
